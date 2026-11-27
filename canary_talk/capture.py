@@ -13,7 +13,10 @@ frame, smoothed over 2 frames):
   <=0.5/min.)
 - Noise floor: per-band median over a short warm-up, then an exponential
   average (time constant FLOOR_TAU_S) of quiet frames. Frozen while an event
-  is active, so a long song doesn't drag the floor up.
+  is active, so a long song doesn't drag the floor up - except when a sound
+  runs the full MAX_EVENT_S without a pause: then the floor is re-learned from
+  that stretch's quietest frames, so a room that got louder can't lock the
+  detector "on" (found in a real home recording).
 - Hysteresis: an event starts when the score reaches ON_MARGIN_DB and stays
   active while it is at least OFF_MARGIN_DB.
 - Merging: quiet gaps shorter than merge_gap_s don't end an event. 0.25 s keeps
@@ -45,6 +48,7 @@ N_BANDS = 12
 N_FFT = 1024
 SMOOTH_FRAMES = 2
 FLOOR_TAU_S = 3.0
+FLOOR_RELEARN_PERCENTILE = 10.0  # see EventDetector._step: re-learning the floor after a max-length event
 MERGE_GAP_S = 0.25
 MIN_EVENT_S = 0.02
 MAX_EVENT_S = 5.0  # long songs are reported in chunks so captions stay responsive
@@ -107,6 +111,7 @@ class EventDetector:
         self._last_loud_frame = 0  # index into _event_frames of the last above-threshold frame
         self._loud_count = 0
         self._peak_db = -np.inf
+        self._event_levels: list[np.ndarray] = []
 
     # -- public API -----------------------------------------------------------------
 
@@ -133,6 +138,11 @@ class EventDetector:
         self._raw_tail = raw[n * self.hop:]
         return events
 
+    @property
+    def active(self) -> bool:
+        """True while a sound is in progress (not yet reported as an event)."""
+        return self._active
+
     def flush(self) -> list[Event]:
         """End of stream: return the event in progress, if any."""
         ev = self._finish() if self._active else None
@@ -158,6 +168,7 @@ class EventDetector:
             if above >= ON_MARGIN_DB:
                 self._active = True
                 self._event_frames = list(self._preroll) + [frame]
+                self._event_levels = [levels]
                 self._event_start_frame = idx - len(self._preroll)
                 self._last_loud_frame = len(self._event_frames) - 1
                 self._loud_count = 1
@@ -169,13 +180,23 @@ class EventDetector:
             return None
 
         self._event_frames.append(frame)
+        self._event_levels.append(levels)
         if above >= OFF_MARGIN_DB:
             self._last_loud_frame = len(self._event_frames) - 1
             self._loud_count += 1
             self._peak_db = max(self._peak_db, above)
 
         quiet_for = len(self._event_frames) - 1 - self._last_loud_frame
-        if quiet_for >= self.merge_frames or len(self._event_frames) >= self.max_frames:
+        if quiet_for >= self.merge_frames:
+            return self._finish()
+        if len(self._event_frames) >= self.max_frames:
+            # A sound that never pauses for MAX_EVENT_S is usually the room getting louder
+            # (TV, voices, fan), not a bird: re-learn the floor from the quietest moments
+            # of this stretch, or the detector would stay "on" forever. Real song has gaps
+            # between syllables, so its quietest 10% is still close to the true floor.
+            if FLOOR_RELEARN_PERCENTILE is not None:
+                quiet = np.percentile(np.stack(self._event_levels), FLOOR_RELEARN_PERCENTILE, axis=0)
+                self.floor_db = np.maximum(self.floor_db, quiet)
             return self._finish()
         return None
 

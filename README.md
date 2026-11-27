@@ -33,6 +33,53 @@ and caution phrases ask for confirmation (`--yes` skips the question).
 Currently playable: `song` and `contact`. The contact sound uses the dataset's
 unlabelled calls, so it's a best guess.
 
+## iPhone app (runs entirely on the phone)
+
+`phone/` is a self-contained web app: listening, captions, speaking and
+conversation all run in the browser (JavaScript ports of the Python pipeline,
+checked against it with test vectors). Nothing is sent anywhere. It's published
+with GitHub Pages (`.github/workflows/pages.yml` publishes only `phone/`).
+
+On the iPhone: open the site in Safari, tap **Share → Add to Home Screen**, then
+open it from the home screen (works offline after the first visit). Keep the
+screen on while it listens, and put the phone near the cage.
+
+Rebuild the phone assets after retraining or changing the vocabulary:
+
+```bash
+python scripts/build_phone.py         # phone model, settings, clips, test vectors
+python -m http.server 8811            # then open http://127.0.0.1:8811/phone_tests/dsp_test.html
+```
+Bump `VERSION` in `phone/sw.js` whenever files in `phone/` change, so installed
+copies update. The app's spec is in `docs/phone_app.md`.
+
+## Browser app
+
+```bash
+canary-talk web --open        # http://127.0.0.1:8765/
+```
+
+One page with everything:
+
+- **Speak:** pick a phrase from a drop-down (unavailable ones are listed and
+  greyed out), read its warning if it has one and tick "I understand", set the
+  volume, then *Preview here* (only you hear it, in the browser) or *Play to bird*.
+- **Listen:** live captions of every sound, with a ▶ button to replay what the
+  bird said. Its sounds are saved as Teach-mode clips (non-canary sounds aren't).
+- **Conversation:** the app answers your bird by itself: calls with a contact
+  call, song with song, courtship with ordinary song unless you choose and confirm
+  "Look at me!". It waits until the bird has finished, never answers its own
+  playback (the microphone hears the speaker), keeps to 4 plays a minute, and
+  stops after a set number of replies or minutes.
+- **Stop everything** button, device pickers, and a feed of everything heard and said.
+
+All audio uses the microphone and speakers of the computer running the app; the
+browser is a remote control. To use it from a phone on your Wi-Fi:
+`canary-talk web --host 0.0.0.0` and open `http://<computer's IP>:8765/`
+(there's no login, so only on a network you trust).
+For testing without a bird: `canary-talk web --demo-file some.wav --no-audio-out`.
+The API is described in `docs/web_api.md`.
+
 ## Listen
 
 ```bash
@@ -122,7 +169,10 @@ canary_talk/
   soundbank.py   cut clips from dataset audio        (M1)
   synthesize.py  English phrase -> audio playback    (M1)
   teach.py       Teach mode: record + label your own bird
-  app.py         CLI: phrases | listen | speak
+  app.py         CLI: phrases | build-bank | train | listen | speak | teach | web
+  live.py        live engine for the web app (listen, record, speak, converse)
+  conversation.py  when and how to answer the bird
+  web/           FastAPI server + static browser front end
 scripts/fetch_zenodo.py  scripts/make_negatives.py
 scripts/evaluate_ood.py  scripts/evaluate_courtship.py
 ```
@@ -134,6 +184,8 @@ scripts/evaluate_ood.py  scripts/evaluate_courtship.py
 3. ✅ Courtship A-phrase detection and playback
 4. ✅ Teach mode: record and label your own bird (`canary-talk teach`)
 5. Train the call-type and meaning models on the combined data
+6. ✅ Browser app with speak, listen and conversation modes (`canary-talk web`)
+7. ✅ iPhone web app that runs entirely on the phone (`phone/`)
 
 ## Bird welfare
 

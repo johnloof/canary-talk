@@ -94,8 +94,17 @@ def test_min_event_parameter():
     assert abs(events[0].start - (2.0 - PAD_S)) <= TOL
 
 
+def song_like(total_s, start, dur, on=0.08, off=0.02):
+    """Bursts with short gaps (like syllables): one continuous event, but with quiet moments."""
+    bursts, t = [], start
+    while t + on <= start + dur + 1e-9:
+        bursts.append((t, on))
+        t += on + off
+    return make_audio(total_s, bursts)
+
+
 def test_long_burst_split_into_chunks():
-    events = run(make_audio(14.0, [(1.0, 12.0)]))
+    events = run(song_like(14.0, 1.0, 12.0))
     assert len(events) == 3
     for ev in events:
         assert ev.duration <= MAX_EVENT_S + 1e-9
@@ -105,6 +114,30 @@ def test_long_burst_split_into_chunks():
         assert b.start == pytest.approx(a.end)
     assert abs(events[0].start - (1.0 - PAD_S)) <= TOL
     assert abs(events[-1].end - (13.0 + PAD_S)) <= END_TOL
+
+
+def test_unbroken_sound_becomes_background():
+    """A sound with no pauses for MAX_EVENT_S (fan, kettle, TV) is re-learned as the
+    floor instead of locking the detector on in endless 5 s events."""
+    events = run(make_audio(14.0, [(1.0, 12.0)]))
+    assert len(events) == 1 and events[0].duration == pytest.approx(MAX_EVENT_S)
+
+
+def test_room_getting_louder_does_not_lock_detector():
+    """Regression (real home recording): a 20 dB rise in background noise used to keep
+    the detector on forever, hiding every call after it."""
+    rng = np.random.default_rng(3)
+    n = 30 * SR
+    x = rng.normal(0, 0.0003, n).astype("float32")
+    x[5 * SR:] *= 10  # +20 dB at t = 5 s
+    t = np.arange(int(0.3 * SR)) / SR
+    call = (0.05 * np.sin(2 * np.pi * (3000 + 3000 * t) * t) * np.hanning(len(t))).astype("float32")
+    calls = [2.0, 12.0, 18.0, 24.0]
+    for c in calls:
+        x[int(c * SR):int(c * SR) + len(call)] += call
+    events = run(x)
+    for c in calls:
+        assert any(ev.start <= c + 0.15 <= ev.end and ev.duration < 1.0 for ev in events), c
 
 
 def test_flush_returns_event_in_progress():
@@ -118,7 +151,7 @@ def test_flush_returns_event_in_progress():
 
 
 def test_block_size_independent():
-    audio = make_audio(14.0, [(1.0, 0.3), (2.0, 0.1), (2.2, 0.1), (4.0, 7.0)])
+    audio = np.maximum(make_audio(14.0, [(1.0, 0.3), (2.0, 0.1), (2.2, 0.1)]), song_like(14.0, 4.0, 7.0))
     a, b = run(audio, 512), run(audio, 7000)
     assert len(a) == len(b) == 4
     for p, q in zip(a, b):

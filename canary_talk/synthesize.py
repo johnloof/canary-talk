@@ -8,6 +8,8 @@ How a phrase is rendered depends on its vocalization type:
 - contact_call:  1-3 clips from the dataset's "call" class, spaced like real
                  call bouts. Tentative: the dataset doesn't say which type of
                  call these are.
+- single calls:  "I hear you!" / "I heard your song." = one call; "Is anyone
+                 there?" = 4-6 calls 2-4 s apart (isolated birds call more).
 - a_phrase:      courtship ("Look at me!"): a short song, then ~1.5 s of real
                  A-phrase clips (found by courtship.score_clip_bank; natural sexy
                  phrases average ~1.5 s and longer ones elicit more female
@@ -41,7 +43,11 @@ from .courtship import load_courtship_index
 from .soundbank import load_index
 from .vocabulary import Phrase, load_phrases
 
-SUPPORTED_VOCALIZATIONS = {"song", "contact_call", "a_phrase"}
+SUPPORTED_VOCALIZATIONS = {"song", "contact_call", "a_phrase",
+                           "single_call_reply", "single_call_after_song", "single_call_bout"}
+# Single calls (contact calls) are one sound with several meanings; the delivery differs.
+SINGLE_CALL_KINDS = {"single_call_reply": (1, 1), "single_call_after_song": (1, 1), "single_call_bout": (4, 6)}
+LONELY_GAP_S = (2.0, 4.0)  # "separated by several seconds of silence" (Lerch et al. 2011)
 A_PHRASE_TARGET_S = 1.5
 COURTSHIP_INTRO_S = 2.0
 
@@ -194,7 +200,7 @@ class Synthesizer:
     def is_supported(self, phrase: Phrase) -> bool:
         if phrase.vocalization == "song":
             return bool((self.index["vocalization"] == "song").any())
-        if phrase.vocalization == "contact_call":
+        if phrase.vocalization == "contact_call" or phrase.vocalization in SINGLE_CALL_KINDS:
             return bool((self.index["label"] == "call").any())
         if phrase.vocalization == "a_phrase":
             return len(self.a_phrase_clips) > 0 and bool((self.index["vocalization"] == "song").any())
@@ -225,11 +231,13 @@ class Synthesizer:
             total += (clip.size + gap.size) / SAMPLE_RATE
         return parts[:-1]
 
-    def _render_calls(self) -> list[np.ndarray]:
+    def _render_calls(self, n_range: tuple[int, int] = (1, 3), gaps: tuple[float, float] | None = None
+                      ) -> list[np.ndarray]:
         parts = []
-        for i in range(int(self.rng.integers(1, 4))):
+        for i in range(int(self.rng.integers(n_range[0], n_range[1] + 1))):
             if i:
-                parts.append(self._silence(float(self.rng.choice(self._call_gaps))))
+                gap = self.rng.uniform(*gaps) if gaps else float(self.rng.choice(self._call_gaps))
+                parts.append(self._silence(gap))
             parts.append(self._pick_clip("call"))
         return parts
 
@@ -262,6 +270,9 @@ class Synthesizer:
             parts = self._render_song(seconds)
         elif phrase.vocalization == "a_phrase":
             parts = self._render_courtship()
+        elif phrase.vocalization in SINGLE_CALL_KINDS:
+            n = SINGLE_CALL_KINDS[phrase.vocalization]
+            parts = self._render_calls(n, LONELY_GAP_S if n[1] > 1 else None)
         else:
             parts = self._render_calls()
         lead = self._silence(LEAD_SILENCE_S)
@@ -293,6 +304,13 @@ class PlaybackLimiter:
             stamps = []
         now = self.clock()
         return [t for t in stamps if now - t < 60]
+
+    def remaining(self) -> int:
+        return max(0, self.max - len(self._recent()))
+
+    def retry_after(self) -> float:
+        recent = self._recent()
+        return 0.0 if len(recent) < self.max else max(0.0, 60 - (self.clock() - min(recent)))
 
     def check_and_record(self) -> None:
         recent = self._recent()

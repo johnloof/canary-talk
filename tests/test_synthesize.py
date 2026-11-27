@@ -59,7 +59,7 @@ def test_render_song(synth):
 
 
 def test_render_by_english_text(synth):
-    audio = synth.render("where are you?  I'M HERE")
+    audio = synth.render("i'm here!  WHERE are you")
     n_calls = round((len(audio) / SR - 2 * syn.LEAD_SILENCE_S + 0.7) / 1.0)  # 0.3 s calls, 0.7 s gaps
     assert 1 <= n_calls <= 3
 

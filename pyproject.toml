@@ -12,10 +12,12 @@ dependencies = [
     "sounddevice>=0.4",
     "librosa>=0.10",
     "scikit-learn>=1.4",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "httpx>=0.27"]
 
 [project.scripts]
 canary-talk = "canary_talk.app:main"
@@ -25,7 +27,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["canary_talk"]
+packages = ["canary_talk", "canary_talk.web"]
 
 [tool.setuptools.package-data]
 canary_talk = ["phrases.json"]
+"canary_talk.web" = ["static/*"]

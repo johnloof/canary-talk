@@ -143,12 +143,22 @@ def _array_blocks(audio: np.ndarray, size: int = 4096):
         yield audio[i:i + size]
 
 
-def _events_for_file(args: tuple[Path, Path | None, int]) -> list[dict]:
+def _featurizer(feature_set: str):
+    if feature_set == "phone":
+        from .portable import phone_feature_names, phone_features
+
+        return phone_features, phone_feature_names()
+    return event_features, feature_names()
+
+
+def _events_for_file(args: tuple) -> list[dict]:
     """Detect and featurize events in one file and its augmented copies.
 
     csv=None marks a negative (non-canary) file: every event is "other".
+    args = (path, csv, seed[, feature_set]); feature_set "desktop" (default) or "phone".
     """
-    path, csv, seed = args
+    path, csv, seed = args[:3]
+    featurize, names = _featurizer(args[3] if len(args) > 3 else "desktop")
     rng = np.random.default_rng(seed)
     audio, sr = sf.read(path, dtype="float32", always_2d=True)
     audio = audio.mean(axis=1)
@@ -169,7 +179,7 @@ def _events_for_file(args: tuple[Path, Path | None, int]) -> list[dict]:
             label = "other" if ann is None else label_event(ev.start - offset, ev.end - offset, ann)
             rows.append({"wave": path.name, "source": "zenodo" if ann is not None else "negative",
                          "variant": variant, "start": round(ev.start, 3), "end": round(ev.end, 3),
-                         "label": label, **dict(zip(feature_names(), event_features(ev.audio, sr)))})
+                         "label": label, **dict(zip(names, featurize(ev.audio, sr)))})
     return rows
 
 
@@ -178,19 +188,19 @@ META_COLUMNS = ["wave", "source", "variant", "start", "end", "label"]
 
 def build_training_set(audio_dir: Path = ZENODO_AUDIO, annotations_dir: Path = ZENODO_ANNOTATIONS,
                        negatives_dir: Path = NEGATIVES_DIR, workers: int | None = None,
-                       progress: bool = True) -> pd.DataFrame:
+                       progress: bool = True, feature_set: str = "desktop") -> pd.DataFrame:
     jobs: list[tuple[Path, Path | None, int]] = []
     for wav in sorted(audio_dir.glob("*.wav")):
         csv = annotations_dir / f"{wav.stem}.csv"
         if csv.exists():
-            jobs.append((wav, csv, len(jobs)))
+            jobs.append((wav, csv, len(jobs), feature_set))
     if not jobs:
         raise FileNotFoundError(f"No audio/annotation pairs in {audio_dir}. Run scripts/fetch_zenodo.py.")
     negatives = sorted(negatives_dir.glob("*.wav")) if negatives_dir.exists() else []
     if not negatives and progress:
         print("  warning: no negative examples (run scripts/make_negatives.py); "
               "speech and household sounds may be mistaken for song")
-    jobs += [(wav, None, len(jobs) + i) for i, wav in enumerate(negatives)]
+    jobs += [(wav, None, len(jobs) + i, feature_set) for i, wav in enumerate(negatives)]
 
     rows: list[dict] = []
     workers = workers or max(1, (os.cpu_count() or 2) - 1)
@@ -199,7 +209,7 @@ def build_training_set(audio_dir: Path = ZENODO_AUDIO, annotations_dir: Path = Z
             rows.extend(file_rows)
             if progress and (i % 100 == 0 or i == len(jobs)):
                 print(f"  {i}/{len(jobs)} files, {len(rows)} events", flush=True)
-    return pd.DataFrame(rows, columns=META_COLUMNS + feature_names())
+    return pd.DataFrame(rows, columns=META_COLUMNS + _featurizer(feature_set)[1])
 
 
 # -- training -----------------------------------------------------------------------

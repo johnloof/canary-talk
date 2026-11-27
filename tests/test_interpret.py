@@ -35,7 +35,7 @@ def test_call_maps_to_contact_tentative(phrases):
     assert it.phrase == phrases["contact"]
     assert it.tentative
     assert it.text.startswith(f'"{phrases["contact"].english}"')
-    assert "best guess" in it.text
+    assert "uneasy" in it.text  # single calls can mean either; the caption says so
 
 
 def test_song_maps_to_song_phrase(phrases):
@@ -91,3 +91,46 @@ def test_low_confidence_with_a_phrases_is_unsure(phrases):
     it = interpret(_pred("song", MIN_CONFIDENCE - 0.1), phrases, _a_phrases())
     assert it.phrase is None
     assert it.text.startswith("(unsure")
+
+
+# -- call shapes and situations ---------------------------------------------------------
+
+from canary_talk.calltype import CallShape  # noqa: E402
+from canary_talk.interpret import ANSWER_WINDOW_S, LONELY_MIN_CALLS, Context  # noqa: E402
+
+SINGLE = CallShape("single", 1, 270.0, None)
+REPEATED = CallShape("repeated", 4, 25.0, 45.0)
+
+
+def test_repeated_call_is_agitation(phrases):
+    it = interpret(_pred("call", 0.9), phrases, call_shape=REPEATED, context=Context(), start=10.0)
+    assert it.phrase.id == "agitation_trill" and not it.tentative
+    assert "repeated call" in it.text
+
+
+def test_single_call_answering_the_app(phrases):
+    ctx = Context()
+    ctx.said("contact_call", start=100.0, duration=0.5)
+    it = interpret(_pred("call", 0.9), phrases, call_shape=SINGLE, context=ctx, start=100.5 + ANSWER_WINDOW_S - 1)
+    assert it.phrase.id == "contact_reply"
+    it = interpret(_pred("call", 0.9), phrases, call_shape=SINGLE, context=ctx, start=100.5 + ANSWER_WINDOW_S + 5)
+    assert it.phrase.id != "contact_reply"
+
+
+def test_single_call_after_song(phrases):
+    ctx = Context()
+    ctx.heard("song", start=50.0, duration=4.0)
+    assert interpret(_pred("call", 0.9), phrases, call_shape=SINGLE, context=ctx, start=55.0).phrase.id == "song_reply"
+    ctx2 = Context()
+    ctx2.heard("song", start=50.0, duration=4.0, own_playback=True)  # our own playback doesn't count as the bird's song
+    assert interpret(_pred("call", 0.9), phrases, call_shape=SINGLE, context=ctx2, start=55.0).phrase.id == "contact"
+
+
+def test_many_unanswered_calls_are_lonely(phrases):
+    ctx = Context()
+    ids = [interpret(_pred("call", 0.9), phrases, call_shape=SINGLE, context=ctx, start=10.0 * k).phrase.id
+           for k in range(LONELY_MIN_CALLS)]
+    assert ids[:-1] == ["contact"] * (LONELY_MIN_CALLS - 1)
+    assert ids[-1] == "lonely_contact"
+    ctx.said("contact_call", start=35.0, duration=0.5)  # the app answered within the minute -> not lonely
+    assert interpret(_pred("call", 0.9), phrases, call_shape=SINGLE, context=ctx, start=48.0).phrase.id == "contact"

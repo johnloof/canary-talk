@@ -85,8 +85,11 @@ def _cmd_listen(args: argparse.Namespace) -> None:
     from .capture import detect_events, file_blocks, list_input_devices, mic_blocks
     from .classify import Classifier
     from .config import SAMPLE_RATE
+    from .calltype import call_shape
     from .courtship import find_a_phrases
-    from .interpret import interpret
+    from .interpret import Context, interpret
+
+    context = Context()
 
     if args.list_devices:
         print("\n".join(list_input_devices()))
@@ -116,7 +119,9 @@ def _cmd_listen(args: argparse.Namespace) -> None:
         for ev in detect_events(blocks, sr):
             pred = classifier.predict(ev.audio, sr)
             a_phrases = find_a_phrases(ev.audio, sr) if pred.label == "song" else []
-            result = interpret(pred, phrases, a_phrases)
+            shape = call_shape(ev.audio, sr) if pred.label == "call" else None
+            result = interpret(pred, phrases, a_phrases, call_shape=shape, context=context, start=ev.start)
+            context.heard(pred.label, ev.start, ev.duration)
             key = "courtship" if result.a_phrases else pred.label
             counts[key] = counts.get(key, 0) + 1
             if pred.label == "other" and not args.show_other:
@@ -226,6 +231,14 @@ def main() -> None:
     lab.add_argument("--no-play", action="store_true", help="don't play audio (label from the info shown)")
     tsub.add_parser("stats", help="how much you've recorded and labelled")
 
+    web = sub.add_parser("web", help="start the browser app (listen, speak, converse)")
+    web.add_argument("--host", default="127.0.0.1",
+                     help="address to serve on (default: this computer only; 0.0.0.0 = your network, no login!)")
+    web.add_argument("--port", type=int, default=8765)
+    web.add_argument("--demo-file", type=Path, help="feed a recording instead of the microphone (for testing)")
+    web.add_argument("--no-audio-out", action="store_true", help="don't play sounds (for testing)")
+    web.add_argument("--open", action="store_true", help="open the app in your browser")
+
     args = parser.parse_args()
     if args.cmd == "phrases":
         _cmd_phrases()
@@ -247,6 +260,11 @@ def main() -> None:
         _cmd_listen(args)
     elif args.cmd == "teach":
         _cmd_teach(args)
+    elif args.cmd == "web":
+        from .web.server import run
+
+        run(args.host, args.port, demo_file=args.demo_file, audio_out=not args.no_audio_out,
+            open_browser=args.open)
     else:
         raise SystemExit(f"'{args.cmd}' is not implemented yet.")
 

@@ -1,0 +1,1695 @@
+{
+ "sample_rate": 44100,
+ "target_rms_dbfs": -24.0,
+ "room_tone_dbfs": -70.0,
+ "highpass_hz": 700.0,
+ "output_peak_dbfs": -3.0,
+ "lead_silence_s": 0.2,
+ "clips": [
+  {
+   "id": "song_A_00",
+   "file": "clips/song_A_00.m4a",
+   "label": "A",
+   "kind": "song",
+   "duration": 1.225
+  },
+  {
+   "id": "song_A_01",
+   "file": "clips/song_A_01.m4a",
+   "label": "A",
+   "kind": "song",
+   "duration": 1.374
+  },
+  {
+   "id": "song_A_02",
+   "file": "clips/song_A_02.m4a",
+   "label": "A",
+   "kind": "song",
+   "duration": 1.311
+  },
+  {
+   "id": "song_A_03",
+   "file": "clips/song_A_03.m4a",
+   "label": "A",
+   "kind": "song",
+   "duration": 1.203
+  },
+  {
+   "id": "song_A_04",
+   "file": "clips/song_A_04.m4a",
+   "label": "A",
+   "kind": "song",
+   "duration": 1.424
+  },
+  {
+   "id": "song_B1_00",
+   "file": "clips/song_B1_00.m4a",
+   "label": "B1",
+   "kind": "song",
+   "duration": 0.854
+  },
+  {
+   "id": "song_B1_01",
+   "file": "clips/song_B1_01.m4a",
+   "label": "B1",
+   "kind": "song",
+   "duration": 0.867
+  },
+  {
+   "id": "song_B1_02",
+   "file": "clips/song_B1_02.m4a",
+   "label": "B1",
+   "kind": "song",
+   "duration": 0.932
+  },
+  {
+   "id": "song_B1_03",
+   "file": "clips/song_B1_03.m4a",
+   "label": "B1",
+   "kind": "song",
+   "duration": 0.792
+  },
+  {
+   "id": "song_B1_04",
+   "file": "clips/song_B1_04.m4a",
+   "label": "B1",
+   "kind": "song",
+   "duration": 0.886
+  },
+  {
+   "id": "song_B2_00",
+   "file": "clips/song_B2_00.m4a",
+   "label": "B2",
+   "kind": "song",
+   "duration": 1.119
+  },
+  {
+   "id": "song_B2_01",
+   "file": "clips/song_B2_01.m4a",
+   "label": "B2",
+   "kind": "song",
+   "duration": 0.905
+  },
+  {
+   "id": "song_B2_02",
+   "file": "clips/song_B2_02.m4a",
+   "label": "B2",
+   "kind": "song",
+   "duration": 1.13
+  },
+  {
+   "id": "song_B2_03",
+   "file": "clips/song_B2_03.m4a",
+   "label": "B2",
+   "kind": "song",
+   "duration": 0.937
+  },
+  {
+   "id": "song_B2_04",
+   "file": "clips/song_B2_04.m4a",
+   "label": "B2",
+   "kind": "song",
+   "duration": 0.872
+  },
+  {
+   "id": "song_C_00",
+   "file": "clips/song_C_00.m4a",
+   "label": "C",
+   "kind": "song",
+   "duration": 1.065
+  },
+  {
+   "id": "song_C_01",
+   "file": "clips/song_C_01.m4a",
+   "label": "C",
+   "kind": "song",
+   "duration": 0.82
+  },
+  {
+   "id": "song_C_02",
+   "file": "clips/song_C_02.m4a",
+   "label": "C",
+   "kind": "song",
+   "duration": 0.64
+  },
+  {
+   "id": "song_C_03",
+   "file": "clips/song_C_03.m4a",
+   "label": "C",
+   "kind": "song",
+   "duration": 1.029
+  },
+  {
+   "id": "song_C_04",
+   "file": "clips/song_C_04.m4a",
+   "label": "C",
+   "kind": "song",
+   "duration": 0.618
+  },
+  {
+   "id": "song_Ci_00",
+   "file": "clips/song_Ci_00.m4a",
+   "label": "Ci",
+   "kind": "song",
+   "duration": 0.339
+  },
+  {
+   "id": "song_Ci_01",
+   "file": "clips/song_Ci_01.m4a",
+   "label": "Ci",
+   "kind": "song",
+   "duration": 0.303
+  },
+  {
+   "id": "song_Ci_02",
+   "file": "clips/song_Ci_02.m4a",
+   "label": "Ci",
+   "kind": "song",
+   "duration": 0.307
+  },
+  {
+   "id": "song_Ci_03",
+   "file": "clips/song_Ci_03.m4a",
+   "label": "Ci",
+   "kind": "song",
+   "duration": 0.314
+  },
+  {
+   "id": "song_Ci_04",
+   "file": "clips/song_Ci_04.m4a",
+   "label": "Ci",
+   "kind": "song",
+   "duration": 0.3
+  },
+  {
+   "id": "song_D_00",
+   "file": "clips/song_D_00.m4a",
+   "label": "D",
+   "kind": "song",
+   "duration": 0.987
+  },
+  {
+   "id": "song_D_01",
+   "file": "clips/song_D_01.m4a",
+   "label": "D",
+   "kind": "song",
+   "duration": 0.515
+  },
+  {
+   "id": "song_D_02",
+   "file": "clips/song_D_02.m4a",
+   "label": "D",
+   "kind": "song",
+   "duration": 0.745
+  },
+  {
+   "id": "song_D_03",
+   "file": "clips/song_D_03.m4a",
+   "label": "D",
+   "kind": "song",
+   "duration": 1.02
+  },
+  {
+   "id": "song_D_04",
+   "file": "clips/song_D_04.m4a",
+   "label": "D",
+   "kind": "song",
+   "duration": 1.476
+  },
+  {
+   "id": "song_E_00",
+   "file": "clips/song_E_00.m4a",
+   "label": "E",
+   "kind": "song",
+   "duration": 1.08
+  },
+  {
+   "id": "song_E_01",
+   "file": "clips/song_E_01.m4a",
+   "label": "E",
+   "kind": "song",
+   "duration": 0.781
+  },
+  {
+   "id": "song_E_02",
+   "file": "clips/song_E_02.m4a",
+   "label": "E",
+   "kind": "song",
+   "duration": 0.601
+  },
+  {
+   "id": "song_E_03",
+   "file": "clips/song_E_03.m4a",
+   "label": "E",
+   "kind": "song",
+   "duration": 0.924
+  },
+  {
+   "id": "song_E_04",
+   "file": "clips/song_E_04.m4a",
+   "label": "E",
+   "kind": "song",
+   "duration": 0.752
+  },
+  {
+   "id": "song_H_00",
+   "file": "clips/song_H_00.m4a",
+   "label": "H",
+   "kind": "song",
+   "duration": 0.353
+  },
+  {
+   "id": "song_H_01",
+   "file": "clips/song_H_01.m4a",
+   "label": "H",
+   "kind": "song",
+   "duration": 0.43
+  },
+  {
+   "id": "song_H_02",
+   "file": "clips/song_H_02.m4a",
+   "label": "H",
+   "kind": "song",
+   "duration": 0.312
+  },
+  {
+   "id": "song_H_03",
+   "file": "clips/song_H_03.m4a",
+   "label": "H",
+   "kind": "song",
+   "duration": 0.673
+  },
+  {
+   "id": "song_H_04",
+   "file": "clips/song_H_04.m4a",
+   "label": "H",
+   "kind": "song",
+   "duration": 0.317
+  },
+  {
+   "id": "song_I_00",
+   "file": "clips/song_I_00.m4a",
+   "label": "I",
+   "kind": "song",
+   "duration": 0.3
+  },
+  {
+   "id": "song_I_01",
+   "file": "clips/song_I_01.m4a",
+   "label": "I",
+   "kind": "song",
+   "duration": 0.902
+  },
+  {
+   "id": "song_I_02",
+   "file": "clips/song_I_02.m4a",
+   "label": "I",
+   "kind": "song",
+   "duration": 0.806
+  },
+  {
+   "id": "song_I_03",
+   "file": "clips/song_I_03.m4a",
+   "label": "I",
+   "kind": "song",
+   "duration": 0.353
+  },
+  {
+   "id": "song_I_04",
+   "file": "clips/song_I_04.m4a",
+   "label": "I",
+   "kind": "song",
+   "duration": 0.323
+  },
+  {
+   "id": "song_J1_00",
+   "file": "clips/song_J1_00.m4a",
+   "label": "J1",
+   "kind": "song",
+   "duration": 0.823
+  },
+  {
+   "id": "song_J1_01",
+   "file": "clips/song_J1_01.m4a",
+   "label": "J1",
+   "kind": "song",
+   "duration": 0.783
+  },
+  {
+   "id": "song_J1_02",
+   "file": "clips/song_J1_02.m4a",
+   "label": "J1",
+   "kind": "song",
+   "duration": 0.795
+  },
+  {
+   "id": "song_J1_03",
+   "file": "clips/song_J1_03.m4a",
+   "label": "J1",
+   "kind": "song",
+   "duration": 0.811
+  },
+  {
+   "id": "song_J1_04",
+   "file": "clips/song_J1_04.m4a",
+   "label": "J1",
+   "kind": "song",
+   "duration": 0.817
+  },
+  {
+   "id": "song_J2_00",
+   "file": "clips/song_J2_00.m4a",
+   "label": "J2",
+   "kind": "song",
+   "duration": 0.966
+  },
+  {
+   "id": "song_J2_01",
+   "file": "clips/song_J2_01.m4a",
+   "label": "J2",
+   "kind": "song",
+   "duration": 0.665
+  },
+  {
+   "id": "song_J2_02",
+   "file": "clips/song_J2_02.m4a",
+   "label": "J2",
+   "kind": "song",
+   "duration": 0.842
+  },
+  {
+   "id": "song_J2_03",
+   "file": "clips/song_J2_03.m4a",
+   "label": "J2",
+   "kind": "song",
+   "duration": 0.795
+  },
+  {
+   "id": "song_J2_04",
+   "file": "clips/song_J2_04.m4a",
+   "label": "J2",
+   "kind": "song",
+   "duration": 0.726
+  },
+  {
+   "id": "song_K_00",
+   "file": "clips/song_K_00.m4a",
+   "label": "K",
+   "kind": "song",
+   "duration": 0.328
+  },
+  {
+   "id": "song_K_01",
+   "file": "clips/song_K_01.m4a",
+   "label": "K",
+   "kind": "song",
+   "duration": 0.37
+  },
+  {
+   "id": "song_K_02",
+   "file": "clips/song_K_02.m4a",
+   "label": "K",
+   "kind": "song",
+   "duration": 0.331
+  },
+  {
+   "id": "song_K_03",
+   "file": "clips/song_K_03.m4a",
+   "label": "K",
+   "kind": "song",
+   "duration": 0.359
+  },
+  {
+   "id": "song_K_04",
+   "file": "clips/song_K_04.m4a",
+   "label": "K",
+   "kind": "song",
+   "duration": 0.345
+  },
+  {
+   "id": "song_K2_00",
+   "file": "clips/song_K2_00.m4a",
+   "label": "K2",
+   "kind": "song",
+   "duration": 0.338
+  },
+  {
+   "id": "song_K2_01",
+   "file": "clips/song_K2_01.m4a",
+   "label": "K2",
+   "kind": "song",
+   "duration": 0.4
+  },
+  {
+   "id": "song_K2_02",
+   "file": "clips/song_K2_02.m4a",
+   "label": "K2",
+   "kind": "song",
+   "duration": 0.455
+  },
+  {
+   "id": "song_K2_03",
+   "file": "clips/song_K2_03.m4a",
+   "label": "K2",
+   "kind": "song",
+   "duration": 0.356
+  },
+  {
+   "id": "song_K2_04",
+   "file": "clips/song_K2_04.m4a",
+   "label": "K2",
+   "kind": "song",
+   "duration": 0.376
+  },
+  {
+   "id": "song_L_00",
+   "file": "clips/song_L_00.m4a",
+   "label": "L",
+   "kind": "song",
+   "duration": 1.021
+  },
+  {
+   "id": "song_L_01",
+   "file": "clips/song_L_01.m4a",
+   "label": "L",
+   "kind": "song",
+   "duration": 0.938
+  },
+  {
+   "id": "song_L_02",
+   "file": "clips/song_L_02.m4a",
+   "label": "L",
+   "kind": "song",
+   "duration": 0.789
+  },
+  {
+   "id": "song_L_03",
+   "file": "clips/song_L_03.m4a",
+   "label": "L",
+   "kind": "song",
+   "duration": 0.894
+  },
+  {
+   "id": "song_L_04",
+   "file": "clips/song_L_04.m4a",
+   "label": "L",
+   "kind": "song",
+   "duration": 1.248
+  },
+  {
+   "id": "song_M_00",
+   "file": "clips/song_M_00.m4a",
+   "label": "M",
+   "kind": "song",
+   "duration": 1.048
+  },
+  {
+   "id": "song_M_01",
+   "file": "clips/song_M_01.m4a",
+   "label": "M",
+   "kind": "song",
+   "duration": 0.832
+  },
+  {
+   "id": "song_M_02",
+   "file": "clips/song_M_02.m4a",
+   "label": "M",
+   "kind": "song",
+   "duration": 0.959
+  },
+  {
+   "id": "song_M_03",
+   "file": "clips/song_M_03.m4a",
+   "label": "M",
+   "kind": "song",
+   "duration": 1.528
+  },
+  {
+   "id": "song_M_04",
+   "file": "clips/song_M_04.m4a",
+   "label": "M",
+   "kind": "song",
+   "duration": 1.265
+  },
+  {
+   "id": "song_N_00",
+   "file": "clips/song_N_00.m4a",
+   "label": "N",
+   "kind": "song",
+   "duration": 1.727
+  },
+  {
+   "id": "song_N_01",
+   "file": "clips/song_N_01.m4a",
+   "label": "N",
+   "kind": "song",
+   "duration": 1.011
+  },
+  {
+   "id": "song_N_02",
+   "file": "clips/song_N_02.m4a",
+   "label": "N",
+   "kind": "song",
+   "duration": 1.689
+  },
+  {
+   "id": "song_N_03",
+   "file": "clips/song_N_03.m4a",
+   "label": "N",
+   "kind": "song",
+   "duration": 1.127
+  },
+  {
+   "id": "song_N_04",
+   "file": "clips/song_N_04.m4a",
+   "label": "N",
+   "kind": "song",
+   "duration": 1.906
+  },
+  {
+   "id": "song_O_00",
+   "file": "clips/song_O_00.m4a",
+   "label": "O",
+   "kind": "song",
+   "duration": 0.417
+  },
+  {
+   "id": "song_O_01",
+   "file": "clips/song_O_01.m4a",
+   "label": "O",
+   "kind": "song",
+   "duration": 0.427
+  },
+  {
+   "id": "song_O_02",
+   "file": "clips/song_O_02.m4a",
+   "label": "O",
+   "kind": "song",
+   "duration": 0.635
+  },
+  {
+   "id": "song_O_03",
+   "file": "clips/song_O_03.m4a",
+   "label": "O",
+   "kind": "song",
+   "duration": 0.888
+  },
+  {
+   "id": "song_O_04",
+   "file": "clips/song_O_04.m4a",
+   "label": "O",
+   "kind": "song",
+   "duration": 0.448
+  },
+  {
+   "id": "song_P_00",
+   "file": "clips/song_P_00.m4a",
+   "label": "P",
+   "kind": "song",
+   "duration": 0.345
+  },
+  {
+   "id": "song_P_01",
+   "file": "clips/song_P_01.m4a",
+   "label": "P",
+   "kind": "song",
+   "duration": 0.338
+  },
+  {
+   "id": "song_P_02",
+   "file": "clips/song_P_02.m4a",
+   "label": "P",
+   "kind": "song",
+   "duration": 0.376
+  },
+  {
+   "id": "song_P_03",
+   "file": "clips/song_P_03.m4a",
+   "label": "P",
+   "kind": "song",
+   "duration": 0.345
+  },
+  {
+   "id": "song_P_04",
+   "file": "clips/song_P_04.m4a",
+   "label": "P",
+   "kind": "song",
+   "duration": 0.348
+  },
+  {
+   "id": "song_Q_00",
+   "file": "clips/song_Q_00.m4a",
+   "label": "Q",
+   "kind": "song",
+   "duration": 1.539
+  },
+  {
+   "id": "song_Q_01",
+   "file": "clips/song_Q_01.m4a",
+   "label": "Q",
+   "kind": "song",
+   "duration": 1.123
+  },
+  {
+   "id": "song_Q_02",
+   "file": "clips/song_Q_02.m4a",
+   "label": "Q",
+   "kind": "song",
+   "duration": 1.398
+  },
+  {
+   "id": "song_Q_03",
+   "file": "clips/song_Q_03.m4a",
+   "label": "Q",
+   "kind": "song",
+   "duration": 0.819
+  },
+  {
+   "id": "song_Q_04",
+   "file": "clips/song_Q_04.m4a",
+   "label": "Q",
+   "kind": "song",
+   "duration": 1.131
+  },
+  {
+   "id": "song_R_00",
+   "file": "clips/song_R_00.m4a",
+   "label": "R",
+   "kind": "song",
+   "duration": 0.888
+  },
+  {
+   "id": "song_R_01",
+   "file": "clips/song_R_01.m4a",
+   "label": "R",
+   "kind": "song",
+   "duration": 0.533
+  },
+  {
+   "id": "song_R_02",
+   "file": "clips/song_R_02.m4a",
+   "label": "R",
+   "kind": "song",
+   "duration": 1.244
+  },
+  {
+   "id": "song_R_03",
+   "file": "clips/song_R_03.m4a",
+   "label": "R",
+   "kind": "song",
+   "duration": 1.197
+  },
+  {
+   "id": "song_R_04",
+   "file": "clips/song_R_04.m4a",
+   "label": "R",
+   "kind": "song",
+   "duration": 0.516
+  },
+  {
+   "id": "song_T_00",
+   "file": "clips/song_T_00.m4a",
+   "label": "T",
+   "kind": "song",
+   "duration": 0.622
+  },
+  {
+   "id": "song_T_01",
+   "file": "clips/song_T_01.m4a",
+   "label": "T",
+   "kind": "song",
+   "duration": 0.534
+  },
+  {
+   "id": "song_T_02",
+   "file": "clips/song_T_02.m4a",
+   "label": "T",
+   "kind": "song",
+   "duration": 0.621
+  },
+  {
+   "id": "song_T_03",
+   "file": "clips/song_T_03.m4a",
+   "label": "T",
+   "kind": "song",
+   "duration": 0.326
+  },
+  {
+   "id": "song_T_04",
+   "file": "clips/song_T_04.m4a",
+   "label": "T",
+   "kind": "song",
+   "duration": 0.568
+  },
+  {
+   "id": "song_U_00",
+   "file": "clips/song_U_00.m4a",
+   "label": "U",
+   "kind": "song",
+   "duration": 0.9
+  },
+  {
+   "id": "song_U_01",
+   "file": "clips/song_U_01.m4a",
+   "label": "U",
+   "kind": "song",
+   "duration": 0.806
+  },
+  {
+   "id": "song_U_02",
+   "file": "clips/song_U_02.m4a",
+   "label": "U",
+   "kind": "song",
+   "duration": 0.891
+  },
+  {
+   "id": "song_U_03",
+   "file": "clips/song_U_03.m4a",
+   "label": "U",
+   "kind": "song",
+   "duration": 1.071
+  },
+  {
+   "id": "song_U_04",
+   "file": "clips/song_U_04.m4a",
+   "label": "U",
+   "kind": "song",
+   "duration": 1.172
+  },
+  {
+   "id": "song_V_00",
+   "file": "clips/song_V_00.m4a",
+   "label": "V",
+   "kind": "song",
+   "duration": 1.311
+  },
+  {
+   "id": "song_V_01",
+   "file": "clips/song_V_01.m4a",
+   "label": "V",
+   "kind": "song",
+   "duration": 0.632
+  },
+  {
+   "id": "song_V_02",
+   "file": "clips/song_V_02.m4a",
+   "label": "V",
+   "kind": "song",
+   "duration": 0.778
+  },
+  {
+   "id": "song_V_03",
+   "file": "clips/song_V_03.m4a",
+   "label": "V",
+   "kind": "song",
+   "duration": 1.295
+  },
+  {
+   "id": "song_V_04",
+   "file": "clips/song_V_04.m4a",
+   "label": "V",
+   "kind": "song",
+   "duration": 1.065
+  },
+  {
+   "id": "song_X_00",
+   "file": "clips/song_X_00.m4a",
+   "label": "X",
+   "kind": "song",
+   "duration": 0.631
+  },
+  {
+   "id": "song_X_01",
+   "file": "clips/song_X_01.m4a",
+   "label": "X",
+   "kind": "song",
+   "duration": 1.108
+  },
+  {
+   "id": "song_X_02",
+   "file": "clips/song_X_02.m4a",
+   "label": "X",
+   "kind": "song",
+   "duration": 0.581
+  },
+  {
+   "id": "song_X_03",
+   "file": "clips/song_X_03.m4a",
+   "label": "X",
+   "kind": "song",
+   "duration": 1.199
+  },
+  {
+   "id": "song_X_04",
+   "file": "clips/song_X_04.m4a",
+   "label": "X",
+   "kind": "song",
+   "duration": 1.026
+  },
+  {
+   "id": "song_Z_00",
+   "file": "clips/song_Z_00.m4a",
+   "label": "Z",
+   "kind": "song",
+   "duration": 1.026
+  },
+  {
+   "id": "song_Z_01",
+   "file": "clips/song_Z_01.m4a",
+   "label": "Z",
+   "kind": "song",
+   "duration": 1.048
+  },
+  {
+   "id": "song_Z_02",
+   "file": "clips/song_Z_02.m4a",
+   "label": "Z",
+   "kind": "song",
+   "duration": 1.484
+  },
+  {
+   "id": "song_Z_03",
+   "file": "clips/song_Z_03.m4a",
+   "label": "Z",
+   "kind": "song",
+   "duration": 0.976
+  },
+  {
+   "id": "song_Z_04",
+   "file": "clips/song_Z_04.m4a",
+   "label": "Z",
+   "kind": "song",
+   "duration": 1.376
+  },
+  {
+   "id": "call_call_00",
+   "file": "clips/call_call_00.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.356
+  },
+  {
+   "id": "call_call_01",
+   "file": "clips/call_call_01.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.372
+  },
+  {
+   "id": "call_call_02",
+   "file": "clips/call_call_02.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.367
+  },
+  {
+   "id": "call_call_03",
+   "file": "clips/call_call_03.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.414
+  },
+  {
+   "id": "call_call_04",
+   "file": "clips/call_call_04.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.364
+  },
+  {
+   "id": "call_call_05",
+   "file": "clips/call_call_05.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.362
+  },
+  {
+   "id": "call_call_06",
+   "file": "clips/call_call_06.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.386
+  },
+  {
+   "id": "call_call_07",
+   "file": "clips/call_call_07.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.32
+  },
+  {
+   "id": "call_call_08",
+   "file": "clips/call_call_08.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.337
+  },
+  {
+   "id": "call_call_09",
+   "file": "clips/call_call_09.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.386
+  },
+  {
+   "id": "call_call_10",
+   "file": "clips/call_call_10.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.328
+  },
+  {
+   "id": "call_call_11",
+   "file": "clips/call_call_11.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.38
+  },
+  {
+   "id": "call_call_12",
+   "file": "clips/call_call_12.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.392
+  },
+  {
+   "id": "call_call_13",
+   "file": "clips/call_call_13.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.298
+  },
+  {
+   "id": "call_call_14",
+   "file": "clips/call_call_14.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.353
+  },
+  {
+   "id": "call_call_15",
+   "file": "clips/call_call_15.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.375
+  },
+  {
+   "id": "call_call_16",
+   "file": "clips/call_call_16.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.312
+  },
+  {
+   "id": "call_call_17",
+   "file": "clips/call_call_17.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.342
+  },
+  {
+   "id": "call_call_18",
+   "file": "clips/call_call_18.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.433
+  },
+  {
+   "id": "call_call_19",
+   "file": "clips/call_call_19.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.351
+  },
+  {
+   "id": "call_call_20",
+   "file": "clips/call_call_20.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.343
+  },
+  {
+   "id": "call_call_21",
+   "file": "clips/call_call_21.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.348
+  },
+  {
+   "id": "call_call_22",
+   "file": "clips/call_call_22.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.334
+  },
+  {
+   "id": "call_call_23",
+   "file": "clips/call_call_23.m4a",
+   "label": "call",
+   "kind": "call",
+   "duration": 0.388
+  },
+  {
+   "id": "a_phrase_A_00",
+   "file": "clips/a_phrase_A_00.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 0.927
+  },
+  {
+   "id": "a_phrase_A_01",
+   "file": "clips/a_phrase_A_01.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 0.924
+  },
+  {
+   "id": "a_phrase_A_02",
+   "file": "clips/a_phrase_A_02.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 0.993
+  },
+  {
+   "id": "a_phrase_A_03",
+   "file": "clips/a_phrase_A_03.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 1.021
+  },
+  {
+   "id": "a_phrase_A_04",
+   "file": "clips/a_phrase_A_04.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 0.9
+  },
+  {
+   "id": "a_phrase_A_05",
+   "file": "clips/a_phrase_A_05.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 1.029
+  },
+  {
+   "id": "a_phrase_A_06",
+   "file": "clips/a_phrase_A_06.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 0.924
+  },
+  {
+   "id": "a_phrase_A_07",
+   "file": "clips/a_phrase_A_07.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 0.844
+  },
+  {
+   "id": "a_phrase_A_08",
+   "file": "clips/a_phrase_A_08.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 1.046
+  },
+  {
+   "id": "a_phrase_A_09",
+   "file": "clips/a_phrase_A_09.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 1.312
+  },
+  {
+   "id": "a_phrase_A_10",
+   "file": "clips/a_phrase_A_10.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 1.137
+  },
+  {
+   "id": "a_phrase_A_11",
+   "file": "clips/a_phrase_A_11.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 1.195
+  },
+  {
+   "id": "a_phrase_A_12",
+   "file": "clips/a_phrase_A_12.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 0.875
+  },
+  {
+   "id": "a_phrase_A_13",
+   "file": "clips/a_phrase_A_13.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 1.12
+  },
+  {
+   "id": "a_phrase_A_14",
+   "file": "clips/a_phrase_A_14.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 1.134
+  },
+  {
+   "id": "a_phrase_A_15",
+   "file": "clips/a_phrase_A_15.m4a",
+   "label": "A",
+   "kind": "a_phrase",
+   "duration": 0.985
+  }
+ ],
+ "song_model": {
+  "starts": {
+   "Z": 405,
+   "U": 1,
+   "C": 10,
+   "Ci": 41,
+   "A": 8,
+   "T": 2,
+   "J1": 1,
+   "J2": 1,
+   "Q": 2,
+   "K": 1
+  },
+  "transitions": {
+   "Z": {
+    "T": 90,
+    "Ci": 310,
+    "A": 1,
+    "C": 1,
+    "N": 1
+   },
+   "T": {
+    "U": 90,
+    "J1": 3
+   },
+   "U": {
+    "J2": 52,
+    "Ci": 1,
+    "V": 1,
+    "O": 2,
+    "A": 7,
+    "B1": 15,
+    "J1": 5,
+    "L2": 1,
+    "L": 4,
+    "N": 3
+   },
+   "J2": {
+    "B1": 791,
+    "J2": 540,
+    "N": 85,
+    "Q": 3,
+    "J1": 10,
+    "R": 2,
+    "L": 119,
+    "O": 4,
+    "B2": 1,
+    "L2": 1,
+    "A": 1
+   },
+   "B1": {
+    "B2": 778,
+    "N": 44,
+    "J2": 3,
+    "R": 1,
+    "B1": 1,
+    "Q": 3
+   },
+   "B2": {
+    "R": 139,
+    "Q": 324,
+    "N": 297,
+    "B1": 2,
+    "L": 1,
+    "A": 1
+   },
+   "R": {
+    "J1": 453,
+    "O": 107,
+    "Q": 7,
+    "B1": 1,
+    "R": 2
+   },
+   "J1": {
+    "J1": 297,
+    "J2": 852,
+    "L": 78,
+    "B1": 22,
+    "L2": 39,
+    "N": 2,
+    "A": 2
+   },
+   "Q": {
+    "O": 134,
+    "H": 193,
+    "Q": 1,
+    "J1": 2,
+    "I": 2
+   },
+   "O": {
+    "J1": 380,
+    "P": 491,
+    "J2": 2,
+    "V": 2,
+    "K": 1,
+    "M": 2,
+    "S": 2
+   },
+   "L": {
+    "N": 191,
+    "J1": 3,
+    "J2": 107,
+    "B1": 9,
+    "B2": 1,
+    "L2": 1,
+    "Q": 2,
+    "D": 1,
+    "O": 2
+   },
+   "N": {
+    "S": 297,
+    "A": 437,
+    "N": 2,
+    "O": 1,
+    "I": 3,
+    "M": 2
+   },
+   "S": {
+    "M": 284,
+    "D": 3
+   },
+   "M": {
+    "D": 275,
+    "M": 2,
+    "I": 3,
+    "A": 1,
+    "N": 1
+   },
+   "D": {
+    "I": 260,
+    "N": 11,
+    "H": 1,
+    "A": 3,
+    "D": 1,
+    "S": 1
+   },
+   "I": {
+    "A": 261,
+    "Ci": 1,
+    "R": 1,
+    "E": 2,
+    "J1": 1
+   },
+   "A": {
+    "A": 317,
+    "O": 573,
+    "X": 54,
+    "N": 2,
+    "J1": 1,
+    "J2": 1,
+    "P": 1,
+    "B1": 2,
+    "K": 1
+   },
+   "P": {
+    "K": 433,
+    "J1": 1
+   },
+   "K": {
+    "K2": 188,
+    "V": 243,
+    "K": 1,
+    "J1": 1,
+    "N": 2,
+    "J2": 1
+   },
+   "K2": {
+    "L": 83,
+    "Ci": 49,
+    "V": 10,
+    "I": 1
+   },
+   "V": {
+    "O": 78,
+    "N": 24,
+    "J1": 133,
+    "J2": 3,
+    "M": 1
+   },
+   "Ci": {
+    "C": 400,
+    "E": 1,
+    "H": 1
+   },
+   "C": {
+    "H": 407,
+    "E": 4,
+    "C": 1,
+    "I": 1
+   },
+   "H": {
+    "E": 589,
+    "A": 1,
+    "I": 1,
+    "R": 3,
+    "Z": 1,
+    "H": 2
+   },
+   "E": {
+    "R": 436,
+    "N": 143,
+    "T": 3,
+    "Q": 1,
+    "C": 1,
+    "E": 4,
+    "J1": 5
+   },
+   "X": {
+    "N": 28,
+    "O": 11,
+    "X": 21,
+    "Q": 7
+   },
+   "L2": {
+    "J2": 3,
+    "L": 36,
+    "B1": 2
+   }
+  },
+  "gaps": [
+   0.024,
+   0.0,
+   0.0,
+   0.0658,
+   0.0,
+   0.034,
+   0.0,
+   0.0,
+   0.057,
+   0.0,
+   0.1,
+   0.248,
+   0.02,
+   0.0,
+   0.0883,
+   0.0,
+   0.0,
+   0.064,
+   0.089,
+   0.104,
+   0.1069,
+   0.03,
+   0.0,
+   0.0,
+   0.0331,
+   0.0,
+   0.0,
+   0.0,
+   0.251,
+   0.0303,
+   0.05,
+   0.0,
+   0.0362,
+   0.0,
+   0.07,
+   0.0,
+   0.0474,
+   0.055,
+   0.052,
+   0.044,
+   0.08,
+   0.0423,
+   0.104,
+   0.0195,
+   0.02,
+   0.047,
+   0.0,
+   0.018,
+   0.0713,
+   0.042,
+   0.0497,
+   0.1269,
+   0.0,
+   0.0,
+   0.046,
+   0.0,
+   0.091,
+   0.0497,
+   0.072,
+   0.0,
+   0.0,
+   0.1269,
+   0.0,
+   0.0441,
+   0.0,
+   0.0,
+   0.023,
+   0.0138,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.103,
+   0.0,
+   0.027,
+   0.0502,
+   0.0,
+   0.063,
+   0.0443,
+   0.0,
+   0.017,
+   0.0,
+   0.019,
+   0.0,
+   0.019,
+   0.103,
+   0.0,
+   0.0,
+   0.0,
+   0.0533,
+   0.0,
+   0.0,
+   0.0,
+   0.0524,
+   0.11,
+   0.118,
+   0.0641,
+   0.0,
+   0.0,
+   0.034,
+   0.017,
+   0.075,
+   0.0,
+   0.116,
+   0.0,
+   0.0613,
+   0.0,
+   0.095,
+   0.0,
+   0.0,
+   0.0828,
+   0.119,
+   0.1048,
+   0.0,
+   0.132,
+   0.0,
+   0.0284,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0193,
+   0.029,
+   0.0,
+   0.0,
+   0.11,
+   0.052,
+   0.121,
+   0.0,
+   0.127,
+   0.038,
+   0.039,
+   0.026,
+   0.0138,
+   0.0,
+   0.0054,
+   0.031,
+   0.0,
+   0.0,
+   0.0,
+   0.02,
+   0.0497,
+   0.016,
+   0.034,
+   0.044,
+   0.048,
+   0.152,
+   0.0,
+   0.0,
+   0.0,
+   0.08,
+   0.016,
+   0.066,
+   0.0343,
+   0.0,
+   0.174,
+   0.104,
+   0.0,
+   0.024,
+   0.111,
+   0.0579,
+   0.0,
+   0.109,
+   0.066,
+   0.0,
+   0.1232,
+   0.0,
+   0.0335,
+   0.088,
+   0.0384,
+   0.0,
+   0.0441,
+   0.0497,
+   0.208,
+   0.132,
+   0.0,
+   0.0641,
+   0.0,
+   0.011,
+   0.0,
+   0.096,
+   0.007,
+   0.0,
+   0.02,
+   0.0319,
+   0.0167,
+   0.0,
+   0.1422,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.1499,
+   0.1048,
+   0.1,
+   0.0,
+   0.0,
+   0.019
+  ]
+ },
+ "call_gaps": [
+  0.692,
+  0.71,
+  1.478,
+  0.469,
+  1.052,
+  0.618,
+  1.162,
+  0.836,
+  0.938,
+  0.323,
+  1.049,
+  1.126,
+  0.64,
+  0.806,
+  0.691,
+  0.544,
+  1.087,
+  1.144,
+  0.544,
+  0.659,
+  0.974,
+  0.905,
+  0.889,
+  0.633,
+  0.992,
+  1.073,
+  0.902,
+  1.405,
+  0.733,
+  0.932,
+  0.691,
+  1.029,
+  0.865,
+  0.544,
+  0.477,
+  0.873,
+  0.98,
+  0.512,
+  0.994,
+  0.873,
+  0.807,
+  0.682,
+  1.057,
+  1.148,
+  0.496,
+  1.092,
+  1.162,
+  0.828,
+  1.269,
+  0.433,
+  1.332,
+  0.81,
+  1.118,
+  1.067,
+  0.952,
+  1.057,
+  0.839,
+  0.571,
+  0.447,
+  1.394,
+  0.618,
+  0.734,
+  0.828,
+  0.58,
+  1.49,
+  0.632,
+  1.082,
+  0.828,
+  1.168,
+  1.394,
+  1.168,
+  1.363,
+  0.98,
+  1.079,
+  0.604,
+  1.694,
+  1.04,
+  0.866,
+  1.383,
+  0.794,
+  1.436,
+  0.662,
+  0.692,
+  1.032,
+  0.992,
+  0.738,
+  0.768,
+  1.383,
+  1.079,
+  0.651,
+  1.144,
+  1.546,
+  0.86,
+  1.144,
+  0.726,
+  0.604,
+  0.678,
+  0.792,
+  0.828,
+  0.552
+ ],
+ "a_phrase_target_s": 1.5,
+ "courtship_intro_s": 2.0,
+ "lonely_gap_s": [
+  2.0,
+  4.0
+ ]
+}

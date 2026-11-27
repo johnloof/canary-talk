@@ -1,0 +1,4 @@
+Canary recordings: "Labeled songs of domestic canary M1-2016-spring (Serinus canaria)",
+J. Giraudon, N. Trouvain, A. Cazala, C. Del Negro, X. Hinaut (2021), Zenodo, doi:10.5281/zenodo.4736597.
+License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Clips were cut, loudness-normalised
+and compressed for this app.

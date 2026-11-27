@@ -86,6 +86,32 @@ def new_session(root: Path | None = None, now: Callable[[], float] = time.time,
     return path
 
 
+class Recorder:
+    """Saves classified events into one Teach-mode session (used by `teach record`
+    and by the web app's listening/conversation modes)."""
+
+    def __init__(self, session: Path, started: float, *, keep_other: bool = False):
+        self.session, self.started, self.keep_other = session, started, keep_other
+        self.counts = {"detected": 0, "saved": 0, "discarded": 0}
+
+    def save(self, ev, sr: int, pred, a_phrase: bool = False) -> dict | None:
+        """Save one event; returns its events.csv row, or None if discarded for privacy."""
+        self.counts["detected"] += 1
+        if pred.label == "other" and pred.confidence >= DISCARD_OTHER_ABOVE and not self.keep_other:
+            self.counts["discarded"] += 1
+            return None
+        rel = Path("clips") / f"{self.counts['saved']:05d}.wav"
+        sf.write(self.session / rel, ev.audio, sr, subtype="PCM_16")
+        row = {"clip": f"{self.session.name}/{rel.as_posix()}", "wall_time": round(self.started + ev.start, 2),
+               "start_s": round(ev.start, 2), "duration_s": round(ev.duration, 2),
+               "pred_label": pred.label, "confidence": round(pred.confidence, 3),
+               **{f"p_{k}": round(pred.probabilities.get(k, 0.0), 3) for k in LABELS},
+               "a_phrase": int(a_phrase)}
+        _append_row(self.session / "events.csv", EVENT_FIELDS, row)
+        self.counts["saved"] += 1
+        return row
+
+
 def record(blocks: Iterable[np.ndarray], sr: int, *, root: Path | None = None, keep_other: bool = False,
            classifier=None, now: Callable[[], float] = time.time,
            on_event: Callable[[dict], None] | None = None) -> RecordSummary:
@@ -100,26 +126,13 @@ def record(blocks: Iterable[np.ndarray], sr: int, *, root: Path | None = None, k
 
     classifier = classifier or Classifier()
     started = now()
-    session = new_session(root, now, started=started)
-    counts = {"detected": 0, "saved": 0, "discarded": 0}
+    rec = Recorder(new_session(root, now, started=started), started, keep_other=keep_other)
 
     def handle(ev) -> None:
-        counts["detected"] += 1
         pred = classifier.predict(ev.audio, sr)
-        if pred.label == "other" and pred.confidence >= DISCARD_OTHER_ABOVE and not keep_other:
-            counts["discarded"] += 1
-            return
         a = bool(find_a_phrases(ev.audio, sr)) if pred.label == "song" else False
-        rel = Path("clips") / f"{counts['saved']:05d}.wav"
-        sf.write(session / rel, ev.audio, sr, subtype="PCM_16")
-        row = {"clip": f"{session.name}/{rel.as_posix()}", "wall_time": round(started + ev.start, 2),
-               "start_s": round(ev.start, 2), "duration_s": round(ev.duration, 2),
-               "pred_label": pred.label, "confidence": round(pred.confidence, 3),
-               **{f"p_{k}": round(pred.probabilities.get(k, 0.0), 3) for k in LABELS},
-               "a_phrase": int(a)}
-        _append_row(session / "events.csv", EVENT_FIELDS, row)
-        counts["saved"] += 1
-        if on_event:
+        row = rec.save(ev, sr, pred, a)
+        if row and on_event:
             on_event(row)
 
     detector = EventDetector(sr)
@@ -131,7 +144,8 @@ def record(blocks: Iterable[np.ndarray], sr: int, *, root: Path | None = None, k
         pass  # Ctrl-C ends recording; the sound in progress is still saved below
     for ev in detector.flush():
         handle(ev)
-    return RecordSummary(session, counts["detected"], counts["saved"], counts["discarded"])
+    counts = rec.counts
+    return RecordSummary(rec.session, counts["detected"], counts["saved"], counts["discarded"])
 
 
 # -- notes ----------------------------------------------------------------------------

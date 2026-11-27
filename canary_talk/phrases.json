@@ -1,5 +1,5 @@
 {
-  "_comment": "Vocabulary linking canary vocalization types to English interpretations. 'evidence' is how well the meaning is supported: strong/moderate = published research, anecdotal = keeper lore or related species. 'playback_caution' phrases need confirmation before playing to a live bird.",
+  "_comment": "Vocabulary linking canary vocalizations to English interpretations. 'evidence': strong/moderate = published research, anecdotal = keeper lore or related species. 'playback_caution' phrases need confirmation before playing; 'warning' explains why. 'recognition' says how (or whether) the app can recognise the sound; 'sources' lists the evidence.",
   "phrases": [
     {
       "id": "song",
@@ -7,7 +7,9 @@
       "vocalization": "song",
       "producer": "male",
       "evidence": "strong",
-      "playback_caution": false
+      "playback_caution": false,
+      "recognition": "By sound: the classifier recognises song.",
+      "sources": []
     },
     {
       "id": "courtship_a_phrase",
@@ -16,15 +18,81 @@
       "producer": "male",
       "evidence": "strong",
       "playback_caution": true,
-      "notes": "Two-note syllables, ~4 kHz bandwidth, repeated >15/s. Elicits female copulation solicitation displays."
+      "notes": "Two-note syllables, ~4 kHz bandwidth, repeated >15/s. Elicits female copulation solicitation displays.",
+      "warning": "Courtship song can make a female canary start nesting and laying eggs, and can make a male territorial. Use it rarely, and not during moulting or when breeding isn't wanted.",
+      "recognition": "By sound: song with syllables faster than 15/s, at least 3 kHz wide, reaching below ~2 kHz.",
+      "sources": [
+        "Suthers, Vallet & Kreutzer 2012, J Exp Biol 215:2950 (https://pmc.ncbi.nlm.nih.gov/articles/PMC3414380)",
+        "Pasteau et al. 2009, Auk 126:383"
+      ]
     },
     {
-      "id": "female_trill",
-      "english": "I'm ready to mate.",
-      "vocalization": "female_trill",
+      "id": "contact",
+      "english": "I'm here! Where are you?",
+      "vocalization": "contact_call",
+      "producer": "both",
+      "evidence": "moderate",
+      "playback_caution": false,
+      "notes": "Single call: one note of 200-350 ms, separated by several seconds of silence (Lerch et al. 2011). 'SCs are the contact calls consisting of a single note' (Amy et al. 2015).",
+      "recognition": "By sound: a call with one note of about 0.2-0.35 s.",
+      "sources": [
+        "Lerch et al. 2011, Anim Cogn 14:203 (https://www.francoispachet.fr/wp-content/uploads/2021/01/lerch-10a.pdf)",
+        "Amy et al. 2015, R Soc Open Sci (https://pmc.ncbi.nlm.nih.gov/articles/PMC4448791)"
+      ]
+    },
+    {
+      "id": "contact_reply",
+      "english": "I hear you! I'm over here.",
+      "vocalization": "single_call_reply",
+      "producer": "both",
+      "evidence": "moderate",
+      "playback_caution": false,
+      "notes": "A single call answering another bird's (or the app's) call. Canaries answer calls played to them; a computer system built on this held call exchanges with canaries (Lerch et al. 2011).",
+      "recognition": "By situation: a single call within a few seconds after the app called.",
+      "sources": [
+        "Lerch et al. 2011, Anim Cogn 14:203 (https://www.francoispachet.fr/wp-content/uploads/2021/01/lerch-10a.pdf)"
+      ]
+    },
+    {
+      "id": "lonely_contact",
+      "english": "Is anyone there? I'm all alone.",
+      "vocalization": "single_call_bout",
+      "producer": "both",
+      "evidence": "moderate",
+      "playback_caution": false,
+      "notes": "Repeated single calls with no answer. 'The rate of single calls is associated with the context in which they interact' (Lerch et al. 2011); isolated birds call more.",
+      "recognition": "By situation: several single calls in a minute with no answer from the app.",
+      "sources": [
+        "Lerch et al. 2011, Anim Cogn 14:203 (https://www.francoispachet.fr/wp-content/uploads/2021/01/lerch-10a.pdf)"
+      ]
+    },
+    {
+      "id": "song_reply",
+      "english": "I heard your song.",
+      "vocalization": "single_call_after_song",
       "producer": "female",
       "evidence": "moderate",
-      "playback_caution": true
+      "playback_caution": false,
+      "notes": "Hens give single calls right after a male's song ends, more often after songs with courtship A-phrases (Amy et al. 2015).",
+      "recognition": "By situation: a single call within a few seconds after song (the app's or a bird's).",
+      "sources": [
+        "Amy et al. 2015, R Soc Open Sci (https://pmc.ncbi.nlm.nih.gov/articles/PMC4448791)"
+      ]
+    },
+    {
+      "id": "agitation_trill",
+      "english": "Something's not right!",
+      "vocalization": "repeated_call",
+      "producer": "both",
+      "evidence": "moderate",
+      "playback_caution": true,
+      "notes": "Repeated call: 3-5 very brief notes (~25 ms) separated by ~45 ms silences. 'Repeated calls reflect bird excitement; it is probable that they serve as a signal of danger' (Lerch et al. 2011, citing Mulligan & Olsen 1969).",
+      "warning": "This call signals excitement or danger. Canaries that hear it tend to go quiet and nervous. Avoid playing it.",
+      "recognition": "By sound: a call made of 3-7 very short notes with short gaps.",
+      "sources": [
+        "Lerch et al. 2011, Anim Cogn 14:203 (https://www.francoispachet.fr/wp-content/uploads/2021/01/lerch-10a.pdf)",
+        "Amy et al. 2015, R Soc Open Sci (https://pmc.ncbi.nlm.nih.gov/articles/PMC4448791)"
+      ]
     },
     {
       "id": "anxiety",
@@ -32,15 +100,96 @@
       "vocalization": "soft_call",
       "producer": "both",
       "evidence": "moderate",
-      "playback_caution": false
+      "playback_caution": false,
+      "notes": "Mulligan & Olsen (1969) called single calls 'anxiety calls'; they are acoustically the same as contact calls, so only the situation can tell them apart.",
+      "recognition": "Not by sound: it's the same single call as 'I'm here! Where are you?'. Captions mention both.",
+      "sources": [
+        "Amy et al. 2015, R Soc Open Sci (https://pmc.ncbi.nlm.nih.gov/articles/PMC4448791)"
+      ]
     },
     {
-      "id": "contact",
-      "english": "Where are you? I'm here.",
-      "vocalization": "contact_call",
-      "producer": "both",
+      "id": "female_trill",
+      "english": "I'm ready to mate.",
+      "vocalization": "female_trill",
+      "producer": "female",
+      "evidence": "strong",
+      "playback_caution": true,
+      "warning": "A female's mating trill can push either sex into breeding behaviour. Use it rarely.",
+      "notes": "A hen's arrhythmic trill with varying loudness while hearing male song; the only call type correlated with copulation solicitation displays (r = 0.69).",
+      "recognition": "Not yet: needs labelled examples of your hen's trills (Teach mode).",
+      "sources": [
+        "Amy et al. 2015, R Soc Open Sci (https://pmc.ncbi.nlm.nih.gov/articles/PMC4448791)"
+      ]
+    },
+    {
+      "id": "hen_song",
+      "english": "I'm singing too!",
+      "vocalization": "female_song",
+      "producer": "female",
+      "evidence": "moderate",
+      "playback_caution": false,
+      "notes": "About 5% of hens sing spontaneously, mostly in autumn; their songs differ in timing and pitch from males'. What it means is unknown.",
+      "recognition": "Not yet: can't be told from male song by sound alone. Label it in Teach mode if your hen sings.",
+      "sources": [
+        "Ko et al. 2020, Hormones and Behavior (abstract)"
+      ]
+    },
+    {
+      "id": "feed_me_darling",
+      "english": "Bring me food, dear.",
+      "vocalization": "courtship_feeding_solicit",
+      "producer": "female",
       "evidence": "anecdotal",
-      "playback_caution": false
+      "playback_caution": true,
+      "notes": "A hen's chirping that invites the cock to feed her, during pairing and incubation (breeding guides; Mulligan & Olsen 1969 mention calls leading to courtship feeding). Not measured.",
+      "warning": "This is a breeding signal; playing it may push your birds toward nesting.",
+      "recognition": "Not yet: no measurements; label it in Teach mode.",
+      "sources": [
+        "https://www.omlet.us/guide/finches_and_canaries/finch_breeding/breeding_canaries/",
+        "Amy et al. 2015, R Soc Open Sci (https://pmc.ncbi.nlm.nih.gov/articles/PMC4448791)"
+      ]
+    },
+    {
+      "id": "subsong",
+      "english": "I'm practising my song.",
+      "vocalization": "subsong",
+      "producer": "both",
+      "evidence": "strong",
+      "playback_caution": false,
+      "notes": "Quiet, variable song: young males at 1-2 months, and adult males every autumn, when song becomes quieter (37 vs 52 dB average power), lower and more variable (Cornez et al. 2019; Belzner et al. 2009). Normal, not a sign of illness.",
+      "recognition": "Not yet: needs your bird's own spring song as a baseline, since loudness depends on microphone distance.",
+      "sources": [
+        "Cornez et al. 2019 (https://pmc.ncbi.nlm.nih.gov/articles/PMC6945773)",
+        "Belzner et al. 2009 (https://pmc.ncbi.nlm.nih.gov/articles/PMC2817203)"
+      ]
+    },
+    {
+      "id": "flight_call",
+      "english": "I'm on the move. Stay with me!",
+      "vocalization": "flight_call",
+      "producer": "both",
+      "evidence": "moderate",
+      "playback_caution": false,
+      "notes": "Wild canaries and serins give a liquid rolling trill in flight, used to keep in touch with a mate; related finches learn individual flight calls (Mundinger 1970).",
+      "recognition": "Not yet: needs labelled examples (e.g. during out-of-cage flying).",
+      "sources": [
+        "https://oiseaux.net/birds/european.serin.html",
+        "Mundinger 1970, Science 168:480"
+      ]
+    },
+    {
+      "id": "begging",
+      "english": "Feed me!",
+      "vocalization": "begging_call",
+      "producer": "chick or fledgling",
+      "evidence": "strong",
+      "playback_caution": true,
+      "notes": "Nestlings beg in a frenzy when a parent returns; bouts last 8-65 s (mean 19 s) and signal hunger (Kilner 2001). Their sound hasn't been measured.",
+      "warning": "Begging sounds may stir up parenting or breeding behaviour in adult birds.",
+      "recognition": "Not yet: needs labelled examples (only heard when there are chicks).",
+      "sources": [
+        "Kilner 2001, PNAS (https://pmc.ncbi.nlm.nih.gov/articles/PMC58740)"
+      ]
     },
     {
       "id": "alarm",
@@ -48,23 +197,13 @@
       "vocalization": "alarm_call",
       "producer": "both",
       "evidence": "anecdotal",
-      "playback_caution": true
-    },
-    {
-      "id": "begging",
-      "english": "Feed me!",
-      "vocalization": "begging_call",
-      "producer": "chick",
-      "evidence": "anecdotal",
-      "playback_caution": false
-    },
-    {
-      "id": "subsong",
-      "english": "I'm relaxed, just practicing.",
-      "vocalization": "subsong",
-      "producer": "both",
-      "evidence": "moderate",
-      "playback_caution": false
+      "playback_caution": true,
+      "warning": "Alarm calls tell your bird there is danger. Playing them can frighten it into panicked flying and injury. Avoid unless you have a specific reason.",
+      "notes": "No acoustic measurements exist for canary alarm calls; in related finches a hawk alarm is a high, thin note. The evidence-backed canary stress signal is the repeated call ('Something's not right!').",
+      "recognition": "Not yet: no canary recordings or measurements to recognise it by.",
+      "sources": [
+        "Cramp & Perrins (serin) via https://www.wildechoes.org/species/finches/serin"
+      ]
     },
     {
       "id": "scold",
@@ -72,7 +211,25 @@
       "vocalization": "scold",
       "producer": "both",
       "evidence": "anecdotal",
-      "playback_caution": true
+      "playback_caution": true,
+      "warning": "Scolding is aggressive and can stress your bird. Use it rarely.",
+      "notes": "Keeper lore; no canary acoustic measurements exist.",
+      "recognition": "Not yet: no measurements to recognise it by.",
+      "sources": []
+    },
+    {
+      "id": "breathing_click",
+      "english": "My breathing doesn't sound right. Please check on me.",
+      "vocalization": "respiratory_click",
+      "producer": "both",
+      "evidence": "strong",
+      "playback_caution": true,
+      "notes": "Not communication: clicking or squeaking with breathing, tail-bobbing or open-mouth breathing can mean air-sac mites, which most often infest canaries; a changed voice can mean aspergillosis (MSD Veterinary Manual).",
+      "warning": "This is a symptom, not a call. If you hear it, see an avian vet.",
+      "recognition": "Not automatically: no reliable acoustic description. Listen for it yourself.",
+      "sources": [
+        "https://www.msdvetmanual.com/en-gb/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+      ]
     }
   ]
 }
