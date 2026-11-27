@@ -1,0 +1,25 @@
+"""The English phrase vocabulary (canary_talk/phrases.json)."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .config import PHRASES_FILE
+
+
+@dataclass(frozen=True)
+class Phrase:
+    id: str
+    english: str
+    vocalization: str
+    producer: str
+    evidence: str
+    playback_caution: bool
+    notes: str = field(default="")
+
+
+def load_phrases(path: Path = PHRASES_FILE) -> dict[str, Phrase]:
+    data = json.loads(path.read_text())
+    return {p["id"]: Phrase(**p) for p in data["phrases"]}

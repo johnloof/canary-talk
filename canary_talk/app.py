@@ -1,0 +1,255 @@
+"""Command-line entry point."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from .vocabulary import load_phrases
+
+
+def _cmd_phrases() -> None:
+    phrases = load_phrases()
+    try:
+        from .synthesize import Synthesizer
+
+        synth = Synthesizer(phrases=phrases)
+    except FileNotFoundError:
+        synth = None  # no clip bank yet
+
+    for p in phrases.values():
+        flags = []
+        if synth is not None:
+            flags.append("playable" if synth.is_supported(p) else "no clips")
+        if p.playback_caution:
+            flags.append("caution")
+        print(f"{p.id:20} {p.english:45} evidence={p.evidence:9} {', '.join(flags)}")
+    if synth is None:
+        print("\n(No clip bank yet: run `canary-talk build-bank` to enable playback.)")
+
+
+def _cmd_speak(args: argparse.Namespace) -> None:
+    from .synthesize import (
+        MAX_VOLUME,
+        ConfirmationRequired,
+        RateLimited,
+        Synthesizer,
+        UnsupportedPhrase,
+        find_phrase,
+        play,
+        save,
+    )
+
+    synth = Synthesizer(seed=args.seed)
+    try:
+        phrase = find_phrase(args.phrase, synth.phrases)
+        audio = synth.render(phrase, seconds=args.seconds)
+    except (KeyError, UnsupportedPhrase) as e:
+        raise SystemExit(str(e).strip("\"'"))
+
+    print(f'{phrase.id}: "{phrase.english}" ({len(audio) / 44_100:.1f}s)')
+    if args.out:
+        save(audio, args.out)
+        print(f"Saved to {args.out}")
+        return
+
+    confirmed = args.yes
+    if phrase.playback_caution and not confirmed:
+        answer = input(f"'{phrase.id}' can stress or excite a bird. Play anyway? [y/N] ")
+        confirmed = answer.strip().lower() in {"y", "yes"}
+        if not confirmed:
+            raise SystemExit("Not played.")
+    try:
+        play(audio, phrase, confirmed=confirmed, volume=min(args.volume, MAX_VOLUME))
+    except (ConfirmationRequired, RateLimited) as e:
+        raise SystemExit(str(e))
+
+
+def _cmd_train(args: argparse.Namespace) -> None:
+    from .classify import MODEL_PATH, USER_WEIGHT, train
+
+    result = train(rebuild_data=args.rebuild)
+    print(f"\n{result['n_events']} events: {result['meta']['class_counts']}")
+    print("Cross-validated on held-out recordings:\n")
+    print(result["cv"]["report_text"])
+    if result["meta"].get("user_clips"):
+        print(f"Included {result['meta']['user_clips']} of your labelled clips (weight {USER_WEIGHT:g}x).")
+    print(f"Saved {MODEL_PATH}")
+
+
+def _cmd_listen(args: argparse.Namespace) -> None:
+    import csv
+    import time
+    from datetime import datetime
+
+    from .capture import detect_events, file_blocks, list_input_devices, mic_blocks
+    from .classify import Classifier
+    from .config import SAMPLE_RATE
+    from .courtship import find_a_phrases
+    from .interpret import interpret
+
+    if args.list_devices:
+        print("\n".join(list_input_devices()))
+        return
+
+    classifier = Classifier()
+    phrases = load_phrases()
+    if args.file:
+        blocks, sr = file_blocks(args.file)
+        print(f"Listening to {args.file} ...")
+    else:
+        sr = SAMPLE_RATE
+        blocks = mic_blocks(args.device, sr)
+        print("Listening on the microphone (learning background noise for 0.5 s). Ctrl-C to stop.")
+
+    log = None
+    if args.log:
+        new = not args.log.exists()
+        log = args.log.open("a", newline="")
+        writer = csv.writer(log)
+        if new:
+            writer.writerow(["time", "start_s", "duration_s", "label", "confidence", "phrase_id", "text"])
+
+    started = time.time()
+    counts: dict[str, int] = {}
+    try:
+        for ev in detect_events(blocks, sr):
+            pred = classifier.predict(ev.audio, sr)
+            a_phrases = find_a_phrases(ev.audio, sr) if pred.label == "song" else []
+            result = interpret(pred, phrases, a_phrases)
+            key = "courtship" if result.a_phrases else pred.label
+            counts[key] = counts.get(key, 0) + 1
+            if pred.label == "other" and not args.show_other:
+                continue
+            stamp = (f"{int(ev.start // 60):02d}:{ev.start % 60:04.1f}" if args.file
+                     else datetime.fromtimestamp(started + ev.start).strftime("%H:%M:%S"))
+            shown = "song*" if result.a_phrases else pred.label
+            print(f"[{stamp}] {shown:5} {pred.confidence:4.0%}  {ev.duration:4.1f}s  {result.text}", flush=True)
+            if log:
+                writer.writerow([datetime.now().isoformat(timespec="seconds"), round(ev.start, 2),
+                                 round(ev.duration, 2), pred.label, round(pred.confidence, 3),
+                                 result.phrase.id if result.phrase else "", result.text])
+                log.flush()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if log:
+            log.close()
+    print("\nHeard: " + (", ".join(f"{k} x{v}" for k, v in sorted(counts.items())) or "nothing"))
+
+
+def _cmd_teach(args: argparse.Namespace) -> None:
+    from . import teach
+
+    if args.teach_cmd == "note":
+        row = teach.add_note(" ".join(args.text))
+        print(f"Noted at {row['wall_time']:.0f}: {row['note']}")
+    elif args.teach_cmd == "record":
+        from .capture import file_blocks, mic_blocks
+        from .config import SAMPLE_RATE
+
+        if args.file:
+            blocks, sr = file_blocks(args.file)
+            print(f"Collecting sounds from {args.file} ...")
+        else:
+            sr = SAMPLE_RATE
+            blocks = mic_blocks(args.device, sr)
+            print("Recording from the microphone. Ctrl-C to stop.\n"
+                  "Add context from another terminal: canary-talk teach note \"cat at window\"")
+
+        def show(row):
+            print(f"  saved {row['clip']}  {row['duration_s']:.1f}s  model: {row['pred_label']} "
+                  f"{row['confidence']:.0%}{'  (courtship?)' if row['a_phrase'] else ''}", flush=True)
+
+        summary = teach.record(blocks, sr, keep_other=args.keep_other, on_event=show)
+        print(f"\nSession {summary.session.name}: {summary.detected} sounds detected, "
+              f"{summary.saved} saved, {summary.discarded_other} non-canary sounds discarded.")
+        print("Next: canary-talk teach label")
+    elif args.teach_cmd == "label":
+        queue = teach.review_queue(args.order)
+        if queue.empty:
+            print("Nothing to label. Record some sounds first: canary-talk teach record")
+            return
+        print(f"{len(queue)} clips to label ({args.order} first). Clips play through your speakers:\n"
+              "headphones are better, so your bird doesn't hear its own calls (especially alarms).")
+        done = teach.label_loop(queue, play=None if args.no_play else teach.play_clip, limit=args.limit)
+        print(f"\nLabelled {done['labelled']}, skipped {done['skipped']}, deleted {done['deleted']}.")
+        print("When you have a few dozen labels: canary-talk train")
+    elif args.teach_cmd == "stats":
+        st = teach.stats()
+        print(f"Sessions: {st['sessions']}   clips: {st['clips']}   labelled: {st['labelled']}")
+        if st["labels"]:
+            print("Labels: " + ", ".join(f"{k} {v}" for k, v in st["labels"].items()))
+        if st["call_types"]:
+            print("Call types: " + ", ".join(f"{k} {v}" for k, v in st["call_types"].items()))
+        if st.get("model_agreement") is not None:
+            print(f"The model's guess matched your label {st['model_agreement']:.0%} of the time.")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="canary-talk")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("phrases", help="list the English phrases and whether they can be played")
+    bank = sub.add_parser("build-bank", help="cut labelled clips from the dataset into data/clips/")
+    bank.add_argument("--force", action="store_true", help="rebuild even if a clip bank exists")
+    tr = sub.add_parser("train", help="train the song/call/other classifier on the dataset")
+    tr.add_argument("--rebuild", action="store_true", help="re-detect events instead of using the cache")
+
+    listen = sub.add_parser("listen", help="translate canary sounds from the microphone or a file")
+    listen.add_argument("--file", type=Path, help="analyze an audio file instead of the microphone")
+    listen.add_argument("--device", help="input device index or name (see --list-devices)")
+    listen.add_argument("--list-devices", action="store_true", help="list microphones and exit")
+    listen.add_argument("--show-other", action="store_true", help="also print non-canary sounds")
+    listen.add_argument("--log", type=Path, help="append results to this CSV file")
+
+    speak = sub.add_parser("speak", help="play canary sounds for an English phrase")
+    speak.add_argument("phrase", help="phrase id (e.g. song) or its English text")
+    speak.add_argument("--out", type=Path, help="write a WAV file instead of playing")
+    speak.add_argument("--seconds", type=float, default=6.0, help="target song length (default 6)")
+    speak.add_argument("--volume", type=float, default=0.5, help="digital gain, max 0.8 (default 0.5)")
+    speak.add_argument("--seed", type=int, help="random seed for reproducible output")
+    speak.add_argument("--yes", action="store_true", help="skip the confirmation for caution phrases")
+
+    teach_p = sub.add_parser("teach", help="record and label your own bird (Teach mode)")
+    tsub = teach_p.add_subparsers(dest="teach_cmd", required=True)
+    rec = tsub.add_parser("record", help="save detected sounds from the mic or a file for labelling")
+    rec.add_argument("--file", type=Path, help="collect from an audio file instead of the microphone")
+    rec.add_argument("--device", help="input device index or name")
+    rec.add_argument("--keep-other", action="store_true",
+                     help="also keep sounds the model thinks aren't canary (may include people talking)")
+    note = tsub.add_parser("note", help="timestamp what's happening, e.g. 'cat at window'")
+    note.add_argument("text", nargs="+")
+    lab = tsub.add_parser("label", help="listen to saved clips and label them")
+    lab.add_argument("--order", choices=["uncertain", "time"], default="uncertain",
+                     help="least-confident model guesses first (default) or chronological")
+    lab.add_argument("--limit", type=int, help="stop after this many clips")
+    lab.add_argument("--no-play", action="store_true", help="don't play audio (label from the info shown)")
+    tsub.add_parser("stats", help="how much you've recorded and labelled")
+
+    args = parser.parse_args()
+    if args.cmd == "phrases":
+        _cmd_phrases()
+    elif args.cmd == "build-bank":
+        from .soundbank import build_clip_bank, summarize
+
+        from .courtship import score_clip_bank
+
+        index = build_clip_bank(force=args.force)
+        print(summarize(index).to_string())
+        print(f"\n{len(index)} clips, {index['duration'].sum() / 60:.1f} min total")
+        scored = score_clip_bank(force=args.force)
+        print(f"Courtship A-phrases found in {int(scored['a_phrase'].sum())} song clips")
+    elif args.cmd == "speak":
+        _cmd_speak(args)
+    elif args.cmd == "train":
+        _cmd_train(args)
+    elif args.cmd == "listen":
+        _cmd_listen(args)
+    elif args.cmd == "teach":
+        _cmd_teach(args)
+    else:
+        raise SystemExit(f"'{args.cmd}' is not implemented yet.")
+
+
+if __name__ == "__main__":
+    main()

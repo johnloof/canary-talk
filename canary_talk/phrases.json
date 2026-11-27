@@ -1,0 +1,78 @@
+{
+  "_comment": "Vocabulary linking canary vocalization types to English interpretations. 'evidence' is how well the meaning is supported: strong/moderate = published research, anecdotal = keeper lore or related species. 'playback_caution' phrases need confirmation before playing to a live bird.",
+  "phrases": [
+    {
+      "id": "song",
+      "english": "This is my territory, and I'm a fine mate.",
+      "vocalization": "song",
+      "producer": "male",
+      "evidence": "strong",
+      "playback_caution": false
+    },
+    {
+      "id": "courtship_a_phrase",
+      "english": "Look at me!",
+      "vocalization": "a_phrase",
+      "producer": "male",
+      "evidence": "strong",
+      "playback_caution": true,
+      "notes": "Two-note syllables, ~4 kHz bandwidth, repeated >15/s. Elicits female copulation solicitation displays."
+    },
+    {
+      "id": "female_trill",
+      "english": "I'm ready to mate.",
+      "vocalization": "female_trill",
+      "producer": "female",
+      "evidence": "moderate",
+      "playback_caution": true
+    },
+    {
+      "id": "anxiety",
+      "english": "I'm uneasy.",
+      "vocalization": "soft_call",
+      "producer": "both",
+      "evidence": "moderate",
+      "playback_caution": false
+    },
+    {
+      "id": "contact",
+      "english": "Where are you? I'm here.",
+      "vocalization": "contact_call",
+      "producer": "both",
+      "evidence": "anecdotal",
+      "playback_caution": false
+    },
+    {
+      "id": "alarm",
+      "english": "Danger!",
+      "vocalization": "alarm_call",
+      "producer": "both",
+      "evidence": "anecdotal",
+      "playback_caution": true
+    },
+    {
+      "id": "begging",
+      "english": "Feed me!",
+      "vocalization": "begging_call",
+      "producer": "chick",
+      "evidence": "anecdotal",
+      "playback_caution": false
+    },
+    {
+      "id": "subsong",
+      "english": "I'm relaxed, just practicing.",
+      "vocalization": "subsong",
+      "producer": "both",
+      "evidence": "moderate",
+      "playback_caution": false
+    },
+    {
+      "id": "scold",
+      "english": "Back off!",
+      "vocalization": "scold",
+      "producer": "both",
+      "evidence": "anecdotal",
+      "playback_caution": true
+    }
+  ]
+}
